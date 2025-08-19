@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tank Battle 2025 - Ultimate Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <div id="gameHeader">
+            <div id="gameTitle">
+                <span class="title-main">TANK BATTLE</span>
+                <span class="title-sub">2025 ULTIMATE</span>
+            </div>
+            <div id="gameStats">
+                <div class="stat-item" id="lives">
+                    <span class="stat-icon">❤️</span>
+                    <span class="stat-label">Lives:</span>
+                    <span class="stat-value" id="livesCount">3</span>
+                </div>
+                <div class="stat-item" id="level">
+                    <span class="stat-icon">🎯</span>
+                    <span class="stat-label">Level:</span>
+                    <span class="stat-value" id="levelCount">1</span>
+                </div>
+                <div class="stat-item" id="score">
+                    <span class="stat-icon">⭐</span>
+                    <span class="stat-label">Score:</span>
+                    <span class="stat-value" id="scoreCount">0</span>
+                </div>
+                <div class="stat-item" id="enemies">
+                    <span class="stat-icon">🎪</span>
+                    <span class="stat-label">Enemies:</span>
+                    <span class="stat-value" id="enemiesCount">20</span>
+                </div>
+                <div class="stat-item" id="timer">
+                    <span class="stat-icon">⏰</span>
+                    <span class="stat-label">Time:</span>
+                    <span class="stat-value" id="timeCount">180</span>s
+                </div>
+            </div>
+        </div>
+        
+        <div id="gameArea">
+            <canvas id="gameCanvas" width="750" height="750"></canvas>
+        </div>
+        
+        <div id="controls">
+            <div class="control-info">
+                <span class="control-key">↑↓←→</span> Move
+                <span class="control-key">SPACE</span> Shoot  
+                <span class="control-key">P</span> Pause
+                <span class="control-key">D</span> Debug
+            </div>
+        </div>
+        
+        <!-- LOADING SCREEN -->
+        <div id="loadingScreen" class="screen">
+            <div class="loading-content">
+                <h1 class="loading-title">TANK BATTLE 2025</h1>
+                <div class="loading-spinner"></div>
+                <div class="loading-text">Initializing Ultimate Graphics...</div>
+                <div class="loading-bar">
+                    <div class="loading-progress" id="loadingProgress"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- START SCREEN -->
+        <div id="startScreen" class="screen hidden">
+            <div class="start-content">
+                <h1 class="game-logo">
+                    <span class="logo-tank">🚀</span>
+                    <span class="logo-text">TANK BATTLE</span>
+                    <span class="logo-year">2025</span>
+                </h1>
+                <h2 class="game-subtitle">ULTIMATE EDITION</h2>
+                
+                <div class="mission-box">
+                    <h3>🎯 MISSION OBJECTIVES</h3>
+                    <div class="objectives">
+                        <div class="objective">🔫 Eliminate 20 enemy tanks</div>
+                        <div class="objective">🛡️ Protect the Sacred Eagle</div>
+                        <div class="objective">⚡ Complete within 3 minutes</div>
+                        <div class="objective">💎 Collect power-ups for advantage</div>
+                    </div>
+                </div>
+                
+                <button id="startBtn" class="modern-button">
+                    <span class="button-text">START BATTLE</span>
+                    <span class="button-glow"></span>
+                </button>
+                
+                <div class="controls-guide">
+                    <div class="control-group">
+                        <span class="key-icon">⌨️</span>
+                        <span>Arrow Keys: Movement</span>
+                    </div>
+                    <div class="control-group">
+                        <span class="key-icon">🔥</span>
+                        <span>Space: Fire Cannon</span>
+                    </div>
+                    <div class="control-group">
+                        <span class="key-icon">⏸️</span>
+                        <span>P: Pause Game</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- GAME OVER SCREEN -->
+        <div id="gameOverScreen" class="screen hidden">
+            <div class="gameover-content">
+                <h2 id="gameOverTitle" class="gameover-title">MISSION COMPLETE</h2>
+                <div class="score-display">
+                    <span class="score-label">FINAL SCORE</span>
+                    <span class="score-number" id="finalScore">0</span>
+                </div>
+                <button id="restartBtn" class="modern-button secondary">
+                    <span class="button-text">RETRY MISSION</span>
+                    <span class="button-glow"></span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- PAUSE SCREEN -->
+        <div id="pauseScreen" class="screen hidden">
+            <div class="pause-content">
+                <h2 class="pause-title">⏸️ MISSION PAUSED</h2>
+                <p class="pause-text">Press P to Resume Combat</p>
+                <div class="pause-stats">
+                    <div>Enemies Remaining: <span id="pauseEnemies">0</span></div>
+                    <div>Time Left: <span id="pauseTime">0</span>s</div>
+                    <div>Current Score: <span id="pauseScore">0</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="sounds.js"></script>
+    <script src="bullet.js"></script>
+    <script src="powerup.js"></script>
+    <script src="tank.js"></script>
+    <script src="map.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>

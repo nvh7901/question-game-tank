@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tank Battle Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <div id="gameHeader">
+            <div id="gameTitle">TANK BATTLE</div>
+            <div id="gameStats">
+                <div id="lives">Lives: <span id="livesCount">3</span></div>
+                <div id="level">Level: <span id="levelCount">1</span></div>
+                <div id="score">Score: <span id="scoreCount">0</span></div>
+                <div id="enemies">Enemies: <span id="enemiesCount">20</span></div>
+                <div id="timer">Time: <span id="timeCount">180</span>s</div>
+            </div>
+        </div>
+        
+        <div id="gameArea">
+            <canvas id="gameCanvas" width="750" height="750"></canvas>
+        </div>
+        
+        <div id="controls">
+            <div>Use Arrow Keys to Move, SPACE to Shoot</div>
+        </div>
+        
+        <div id="gameOverScreen" class="hidden">
+            <div id="gameOverContent">
+                <h2 id="gameOverTitle">GAME OVER</h2>
+                <p id="finalScore">Final Score: 0</p>
+                <button id="restartBtn">Play Again</button>
+            </div>
+        </div>
+        
+        <div id="pauseScreen" class="hidden">
+            <div id="pauseContent">
+                <h2>PAUSED</h2>
+                <p>Press P to Resume</p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="sounds.js"></script>
+    <script src="bullet.js"></script>
+    <script src="powerup.js"></script>
+    <script src="tank.js"></script>
+    <script src="map.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
